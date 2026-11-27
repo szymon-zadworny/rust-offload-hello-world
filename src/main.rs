@@ -16,7 +16,6 @@ use core::arch::nvptx::*;
 
 #[offload_kernel]
 fn vector_add(sum: &mut [i32; ALLOC_SZ], v1: &[i32; ALLOC_SZ], v2: &[i32; ALLOC_SZ]) {
-    let n = sum.len();
     let i = unsafe { (_thread_idx_x() + _block_idx_x() * _block_dim_x()) as usize };
     sum[i] = v1[i] + v2[i];
 }
